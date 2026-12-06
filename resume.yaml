@@ -74,6 +74,7 @@ design:
   colors:
     links: rgb(0, 0, 238)
   typography:
+    line_spacing: 0.7em
     font_family: XCharter
     font_size:
       body: 10pt
@@ -90,16 +91,16 @@ design:
       space_between_connections: 0.25cm
   section_titles:
     space_above: 0.4cm
-    space_below: 0.2cm
+    space_below: 0.25cm
   sections:
-    space_between_regular_entries: 0.2cm
+    space_between_regular_entries: 0.25cm
     space_between_text_based_entries: 0.1cm
   entries:
     highlights:
       bullet: "-"
       space_left: 0.4cm
       space_above: 0.08cm
-      space_between_items: 0.08cm
+      space_between_items: 0.1cm
   templates:
     normal_entry:
       main_column: |-
