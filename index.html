@@ -212,20 +212,21 @@
 
           <article class="project-card" data-reveal>
             <p class="project-kicker">AI for verification</p>
-            <h3>LLM assistant for spec Q&amp;A and coverage gaps</h3>
-            <p class="project-summary">Grounded answers from the 500-page ARM AXI4 spec, plus an agent that turns coverage holes into UVM stimulus ideas.</p>
+            <h3>LLM verification assistant for any spec</h3>
+            <p class="project-summary">Upload any protocol spec and get page-cited answers, plus an agent that turns coverage holes into UVM stimulus ideas.</p>
             <ul class="tag-list">
               <li class="tag-chip">LangChain</li>
               <li class="tag-chip">LangGraph</li>
               <li class="tag-chip">RAG</li>
               <li class="tag-chip">ChromaDB</li>
               <li class="tag-chip">Claude</li>
+              <li class="tag-chip">Streamlit</li>
             </ul>
             <details class="project-details">
               <summary>What I built</summary>
               <ul class="project-bullets">
-                <li>Built a RAG pipeline over the 500-page ARM AXI4 specification using LangChain, ChromaDB, and Claude, with regex preprocessing, semantic chunking, and MMR retrieval for grounded spec Q&amp;A.</li>
-                <li>Designed an agentic coverage gap analyzer in LangGraph that parses functional coverage reports and suggests UVM constrained-random stimulus to close uncovered bins.</li>
+                <li>Built a spec-agnostic RAG assistant that turns any protocol spec PDF into a ChromaDB library and answers DV questions with page-cited answers from Claude, using automatic boilerplate/TOC filtering and MMR retrieval.</li>
+                <li>Designed a LangGraph agent that parses functional coverage reports and suggests UVM constrained-random stimulus for each uncovered bin, grounded in the relevant spec sections.</li>
               </ul>
             </details>
             <div class="project-links">
