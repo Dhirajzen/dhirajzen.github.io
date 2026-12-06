@@ -1,0 +1,125 @@
+cv:
+  name: Dhirajzen Bagawath Geetha Kumaravel
+  custom_connections:
+    - {fontawesome_icon: location-dot, placeholder: "Reading, PA", url: null}
+    - {fontawesome_icon: envelope, placeholder: db5309@nyu.edu, url: null}
+    - {fontawesome_icon: phone, placeholder: "+1 (917) 936-7588", url: null}
+    - {fontawesome_icon: linkedin, placeholder: linkedin/dhirajzen30, url: "https://www.linkedin.com/in/dhirajzen30/"}
+    - {fontawesome_icon: link, placeholder: dhirajzen.github.io, url: "https://dhirajzen.github.io"}
+    - {fontawesome_icon: youtube, placeholder: youtube/dhirajzen30, url: "https://www.youtube.com/@dhirajzen30"}
+  sections:
+    EDUCATION:
+      - institution: New York University
+        area: Computer Engineering
+        degree: MS
+        start_date: 2024-09
+        end_date: 2026-05
+        summary: "**Coursework:** Generative AI Based Chip Design, System-on-Chip Design, Computing Systems Architecture, VLSI Systems & Architecture, Analog IC Design"
+        highlights: []
+        gpa: "CGPA: 3.87/4.0"
+      - institution: College of Engineering Guindy, Anna University
+        area: Electronics and Communication Engineering
+        degree: BE
+        start_date: 2020-09
+        end_date: 2024-05
+        summary: "**Coursework:** Digital System Design, Digital VLSI, Linear ICs, Operating Systems, Machine Learning, Advanced Microcontrollers"
+        highlights: []
+        gpa: "CGPA: 8.51/10"
+    SKILLS:
+      - label: Languages
+        details: SystemVerilog, Verilog, Python, Tcl
+      - label: Verification
+        details: UVM, Constrained-Random Verification, SystemVerilog Assertions (SVA), Assertion-Based Verification, Functional & Code Coverage, Coverage Closure, Scoreboarding, Reference Modeling
+      - label: Tools
+        details: Cadence Xcelium, SimVision, IMC, Synopsys VCS, Design Compiler, Genus, Innovus, Virtuoso, OpenLane, Xilinx Vivado, Linux, Git, Make
+      - label: Hardware Concepts
+        details: RTL Design, Microarchitecture, Clock Domain Crossing (CDC), Static Timing Analysis (STA)
+    PROJECTS:
+      - name: Verification of a Burst-Capable AXI4 Slave Using SystemVerilog and UVM
+        highlights:
+          - Built a **UVM environment** (driver, monitor, reference-model scoreboard, coverage) verifying AXI4 FIXED/INCR/WRAP bursts, byte strobes, and error responses across 8 tests on **Cadence Xcelium**.
+          - Wrote **14 SVA assertions** for handshake, payload stability, and reset compliance; reached **100% functional coverage** with constrained-random and directed error-injection tests.
+          - Found and root-caused **3 RTL bugs** (a response-flag race, a write-FSM deadlock on early WLAST, and error-path memory corruption) with a strict **per-beat scoreboard**.
+      - name: Assertion-Based Verification of a Dual-Clock Asynchronous FIFO for CDC
+        highlights:
+          - Designed a **parameterized dual-clock async FIFO** (Gray-code pointers, 2-flop synchronizers) and verified it with **14 SVA assertions**, **8 cover properties**, and a self-checking scoreboard across **5 clock ratios** on **Cadence Xcelium**.
+          - Root-caused a same-edge **race condition** between the write- and read-clock-domain stimulus shutdown paths that could silently drop an in-flight write during drain; fixed it by decoupling the **write/read enables** for a guaranteed **lossless drain**.
+      - name: LLM Verification Assistant Using LangChain, LangGraph, and RAG
+        highlights:
+          - Built a spec-agnostic **RAG assistant** that turns any protocol spec PDF into a **ChromaDB** library and answers DV questions with **page-cited** answers from **Claude**, using automatic boilerplate/TOC filtering and **MMR retrieval**.
+          - Designed a **LangGraph** agent that parses functional coverage reports and suggests **UVM constrained-random stimulus** for each uncovered bin, grounded in the relevant spec sections.
+      - name: Functional Verification of SPI Protocol Using SystemVerilog and UVM
+        highlights:
+          - Developed **UVM environment** for an SPI controller with constrained-random read/write transactions and **functional coverage** tracking CPOL, CPHA modes.
+          - Designed **self-checking scoreboard** using a 32 × 8 reference memory model validating readback correctness through reset recovery and corner-case timing scenarios.
+    EXPERIENCE:
+      - company: New York University
+        position: Course Assistant, VLSI System & Architecture Design
+        location: New York, USA
+        start_date: 2025-06
+        end_date: 2026-05
+        highlights:
+          - Automated a Python grading pipeline that batch-compiles and simulates student RTL submissions in **Synopsys VCS** and generates structured pass/fail reports.
+          - Prepared hands-on lab manuals and assignments for schematic/layout and digital design; debugged student RTL and testbench issues during lab hours.
+design:
+  theme: engineeringresumes
+  page:
+    size: us-letter
+    top_margin: 0.25in
+    bottom_margin: 0.3in
+    left_margin: 0.38in
+    right_margin: 0.38in
+    show_footer: false
+    show_top_note: false
+  colors:
+    links: rgb(0, 0, 238)
+  typography:
+    font_family: XCharter
+    font_size:
+      body: 10pt
+      name: 18pt
+      connections: 10pt
+      section_titles: 1.2em
+  links:
+    underline: false
+  header:
+    space_below_name: 0.3cm
+    space_below_connections: 0.35cm
+    connections:
+      show_icons: false
+      space_between_connections: 0.25cm
+  section_titles:
+    space_above: 0.4cm
+    space_below: 0.2cm
+  sections:
+    space_between_regular_entries: 0.2cm
+    space_between_text_based_entries: 0.1cm
+  entries:
+    highlights:
+      bullet: "-"
+      space_left: 0.4cm
+      space_above: 0.08cm
+      space_between_items: 0.08cm
+  templates:
+    normal_entry:
+      main_column: |-
+        **NAME**
+        SUMMARY
+        HIGHLIGHTS
+    experience_entry:
+      main_column: |-
+        **COMPANY** | LOCATION
+        *POSITION*
+        HIGHLIGHTS
+      date_and_location_column: "**DATE**"
+    education_entry:
+      main_column: |-
+        **INSTITUTION**, DEGREE in AREA | GPA
+        SUMMARY
+      degree_column:
+      date_and_location_column: "**DATE**"
+settings:
+  render_command:
+    dont_generate_markdown: true
+    dont_generate_html: true
+    dont_generate_png: true
