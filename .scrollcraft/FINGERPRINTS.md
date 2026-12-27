@@ -28,7 +28,7 @@ changes only grammar and world will fail it.
 
 | Build | Grammar | Nav treatment | Hero device | Act-sequence shape | Close pattern | Signature move | World | Port |
 |---|---|---|---|---|---|---|---|---|
-| portfolio | One continuous dot field | Column of dots, the current one is the red odd one out | Halftone portrait in front of the name | 8 pinned scenes, 3 flowing, 26.6 viewports | Full-colour dot portrait with a dare | Dots that become everything, with three bugs to catch | Lime, night and bone from a jacket | 4500 |
+| portfolio | Comic book: flat colour scenes that meet on a slant | A thread with knots, a chip bug rides it | Full-colour cut-out in front of a masthead and a live web | 8 pinned scenes, 3 flowing, 22 viewports | Person leaning in upside down from above | Chips drawn as bugs, caught in a springy web | Red, blue, ink, white | 4500 |
 
 
 ---
@@ -40,7 +40,7 @@ reusing: a grammar, a nav treatment, a close pattern, a signature move, an
 act-count-and-length band. The shared columns are what the next build inherits
 as a constraint, so writing them down is the whole point.
 
-- Particle field that morphs through every section; dot-column nav; a bug hunt as the peak.
+- Comic-book grammar in red, blue and ink; thread-and-knots nav; a web that catches chip bugs as the peak.
 
 ---
 

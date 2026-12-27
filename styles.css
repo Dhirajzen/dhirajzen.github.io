@@ -1,27 +1,22 @@
 /* Case-study pages. The home page has its own home.css. */
-@font-face {
-  font-family: "Archivo";
-  src: url("assets/archivo.woff2") format("woff2");
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-display: swap;
-}
+@font-face { font-family: "Big Shoulders"; src: url("assets/big-shoulders.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "Rethink Sans"; src: url("assets/rethink-sans.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
 
 /* ===== Custom properties ===== */
 :root {
-  --bg-light: #eceedd;
-  --bg-dark: #14160d;
-  --sheet: #f6f7ec;
-  --lime: #c6d037;
-  --text-dark: #14160d;
-  --text-light: #eef0dc;
-  --text-light-muted: rgba(238, 240, 220, 0.72);
-  --text-dark-muted: #4b4f39;
-  --accent: #d0dc3c;
-  --accent-on-light: #5a6300; /* the lime, darkened until it reads as text on the light ground */
+  --bg-light: #ffffff;
+  --bg-dark: #0b0d1a;
+  --sheet: #ffffff;
+  --red: #e0182d;
+  --text-dark: #0b0d1a;
+  --text-light: #ffffff;
+  --text-light-muted: rgba(255, 255, 255, 0.78);
+  --text-dark-muted: #3b4060;
+  --accent: #ff5a63;
+  --accent-on-light: #123fc4;
   --accent-contrast: #ffffff;
 
-  --font-system: "Archivo", system-ui, sans-serif;
+  --font-system: "Rethink Sans", system-ui, sans-serif;
 
   --section-padding-y: clamp(3rem, 6vw, 6rem);
   --section-gap: clamp(1.5rem, 3vw, 3rem);
@@ -86,7 +81,7 @@ button:focus-visible {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.85rem clamp(1.5rem, 5vw, 4rem);
-  background: var(--lime);
+  background: var(--red);
 }
 .site-nav__brand {
   display: flex;
@@ -135,7 +130,7 @@ button:focus-visible {
   font-size: 0.875rem;
   font-weight: 600;
   padding: 0.5rem 1.1rem;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--text-dark);
   color: var(--bg-light);
   white-space: nowrap;
@@ -187,8 +182,8 @@ button:focus-visible {
     flex-direction: column;
     max-height: 0;
     overflow: hidden;
-    background: var(--lime);
-    border-bottom: 1px solid rgba(20, 22, 13, 0.08);
+    background: var(--red);
+    border-bottom: 1px solid rgba(11, 13, 26, 0.08);
     transition: max-height 0.3s ease;
   }
   .site-nav__links[data-open="true"] { max-height: 28rem; }
@@ -225,7 +220,7 @@ footer#contact {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1.5px solid var(--text-dark);
   background: var(--bg-light);
   color: var(--text-dark);
@@ -263,7 +258,7 @@ footer#contact {
   border-radius: 50%;
   color: var(--text-dark);
   background: var(--bg-light);
-  border: 1.5px solid rgba(20, 22, 13, 0.15);
+  border: 1.5px solid rgba(11, 13, 26, 0.15);
   transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 .icon-links a:hover {
@@ -329,8 +324,8 @@ footer#contact h2 {
 }
 .tag-list li {
   padding: 0.4rem 0.9rem;
-  border-radius: 999px;
-  background: rgba(20, 22, 13, 0.08);
+  border-radius: 0;
+  background: rgba(11, 13, 26, 0.08);
   font-size: 0.9375rem;
 }
 
@@ -356,24 +351,24 @@ footer#contact h2 {
 }
 .diagram .dg-label {
   text-anchor: start;
-  fill: rgba(238, 240, 220, 0.55);
+  fill: rgba(255, 255, 255, 0.55);
   font-size: 11px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 .dg-group {
   fill: none;
-  stroke: rgba(238, 240, 220, 0.28);
+  stroke: rgba(255, 255, 255, 0.28);
   stroke-width: 1.25;
   stroke-dasharray: 5 5;
 }
-.dg-group--inner { stroke: rgba(238, 240, 220, 0.18); }
+.dg-group--inner { stroke: rgba(255, 255, 255, 0.18); }
 .dg-box {
-  fill: rgba(238, 240, 220, 0.06);
-  stroke: rgba(238, 240, 220, 0.45);
+  fill: rgba(255, 255, 255, 0.06);
+  stroke: rgba(255, 255, 255, 0.45);
   stroke-width: 1.25;
 }
 .dg-box--dut {
-  fill: rgba(208, 220, 60, 0.14);
+  fill: rgba(224, 24, 45, 0.14);
   stroke: var(--accent);
   stroke-width: 1.75;
 }
@@ -388,7 +383,7 @@ footer#contact h2 {
   font-weight: 700;
 }
 .dg-sub {
-  fill: rgba(238, 240, 220, 0.6);
+  fill: rgba(255, 255, 255, 0.6);
   font-size: 10.5px;
 }
 .dg-wire {
@@ -398,7 +393,7 @@ footer#contact h2 {
 }
 .dg-arrowhead { fill: var(--accent); }
 .dg-badge {
-  fill: rgba(208, 220, 60, 0.18);
+  fill: rgba(224, 24, 45, 0.18);
   stroke: var(--accent);
   stroke-width: 1;
 }
@@ -418,7 +413,7 @@ footer#contact h2 {
   display: flex;
   flex-direction: column;
   background: var(--sheet);
-  border: 1px solid rgba(20, 22, 13, 0.08);
+  border: 1px solid rgba(11, 13, 26, 0.08);
   border-radius: 16px;
   overflow: hidden;
 }
@@ -528,7 +523,7 @@ footer#contact .footer-meta {
 }
 
 /* ===== Case-study pages (projects/*.html) =====
-   One readable column under a full-width lime header. */
+   One readable column under a full-width red header. */
 .case {
   position: relative;
   z-index: 1;
@@ -593,7 +588,7 @@ footer#contact .footer-meta {
   border-radius: 4px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.85em;
-  background: rgba(20, 22, 13, 0.06);
+  background: rgba(11, 13, 26, 0.06);
 }
 .case-list {
   display: flex;
@@ -634,7 +629,7 @@ footer#contact .footer-meta {
   margin: 1.25rem 0;
   overflow-x: auto;
   background: var(--sheet);
-  border: 1px solid rgba(20, 22, 13, 0.1);
+  border: 1px solid rgba(11, 13, 26, 0.1);
   border-radius: 12px;
 }
 .case-table {
@@ -647,7 +642,7 @@ footer#contact .footer-meta {
   padding: 0.7rem 1rem;
   text-align: left;
   vertical-align: top;
-  border-bottom: 1px solid rgba(20, 22, 13, 0.08);
+  border-bottom: 1px solid rgba(11, 13, 26, 0.08);
 }
 .case-table th {
   font-size: 0.8125rem;
@@ -655,7 +650,7 @@ footer#contact .footer-meta {
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-dark-muted);
-  background: rgba(20, 22, 13, 0.03);
+  background: rgba(11, 13, 26, 0.03);
 }
 .case-table tbody tr:last-child td { border-bottom: 0; }
 .case-table td:first-child { min-width: 9rem; }
@@ -668,7 +663,7 @@ footer#contact .footer-meta {
   margin-top: 1.25rem;
   padding: clamp(1.25rem, 3vw, 1.75rem);
   background: var(--sheet);
-  border: 1px solid rgba(20, 22, 13, 0.08);
+  border: 1px solid rgba(11, 13, 26, 0.08);
   border-radius: 14px;
 }
 .bug-card__tag {
@@ -729,7 +724,7 @@ footer#contact .footer-meta {
   gap: 1.25rem 2rem;
   margin-top: clamp(3rem, 6vw, 4.5rem);
   padding-top: 2rem;
-  border-top: 1px solid rgba(20, 22, 13, 0.1);
+  border-top: 1px solid rgba(11, 13, 26, 0.1);
 }
 .case-next a {
   display: flex;
@@ -773,10 +768,10 @@ html.js [data-reveal].is-visible {
 }
 
 /* ===== The look, shared with the home page ===== */
-.case h1, .case h2, .case h3, footer#contact h2, .case-next span {
-  font-stretch: 112%;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+.case h1, .case h2, .case h3, footer#contact h2, .case-next span, .glance__value, .site-nav__brand {
+  font-family: "Big Shoulders", "Impact", "Arial Narrow", sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.005em;
   text-wrap: balance;
 }
 .case p { text-wrap: pretty; }
@@ -784,17 +779,29 @@ html.js [data-reveal].is-visible {
 .case > * { max-width: calc(780px + 2 * var(--container-padding-x)); margin-inline: auto; padding-inline: var(--container-padding-x); }
 .case > .case-hero {
   max-width: none;
-  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(2.5rem, 6vw, 4.5rem);
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(4.5rem, 9vw, 8rem);
   padding-inline: max(var(--container-padding-x), calc(50vw - 390px));
-  background: var(--lime);
+  background: var(--red);
+  color: #ffffff;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4.5vw), 0 100%);
 }
-.case-hero h1 { max-width: 16ch; font-size: clamp(2.5rem, 6.4vw, 5.25rem); line-height: 0.96; }
-.case-hero :is(.case-lede, .glance__label, .project-kicker, .case-back) { color: var(--text-dark); }
+.site-nav { background: #ffffff; border-bottom: 4px solid var(--text-dark); }
+.site-nav__brand { font-size: 1.7rem; line-height: 1; text-transform: uppercase; }
+.site-nav__progress { bottom: -4px; height: 4px; background: var(--red); }
+.case-hero h1 { max-width: 15ch; font-size: clamp(3.4rem, 9vw, 7.5rem); line-height: 0.88; }
+.case-hero :is(.case-lede, .glance__label, .glance__value, .project-kicker, .case-back) { color: #ffffff; }
 .case-hero .project-kicker, .bug-card__tag, .video-card__topic, .case-table th, .case-next small { letter-spacing: 0; text-transform: none; font-size: 0.9375rem; }
-.case-hero .glance { padding: 0; }
-.case-hero .btn:not(.btn--primary) { background: transparent; }
-.case-section h2 { font-size: clamp(1.8rem, 3.6vw, 2.75rem); line-height: 1; margin-bottom: 1.25rem; }
-.case-section h3 { line-height: 1.1; letter-spacing: -0.02em; font-size: 1.4rem; }
-.case-figure, .table-wrap, .bug-card, .video-card { border-radius: 6px; }
-.case-next { padding-top: 2rem; }
-.case-next span { font-size: 1.25rem; letter-spacing: -0.02em; line-height: 1.15; }
+.case-hero .glance { padding: 0; border: 0; background: none; }
+.case-hero .glance__value { font-size: clamp(2.4rem, 4vw, 3.4rem); line-height: 0.95; }
+.case-hero .tag-list li { background: var(--text-dark); font-weight: 500; }
+.case-hero .btn { background: #ffffff; color: var(--text-dark); border-color: #ffffff; }
+.case-hero .btn:not(.btn--primary) { background: transparent; color: #ffffff; }
+.case-hero .btn:hover { background: var(--text-dark); border-color: var(--text-dark); color: #ffffff; }
+.case-hero :focus-visible { outline-color: #ffffff; }
+.btn { border-width: 3px; font-weight: 700; }
+.case-section h2, footer#contact h2 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 0.94; margin-bottom: 1.25rem; }
+.case-section h3 { line-height: 1; font-size: 1.9rem; }
+.case-figure, .table-wrap, .bug-card, .video-card { border-radius: 0; border: 4px solid var(--text-dark); }
+.bug-card__tag { color: #c41226; }
+.case-next { padding-top: 2rem; border-top: 4px solid var(--text-dark); }
+.case-next span { font-size: 1.7rem; line-height: 1; }

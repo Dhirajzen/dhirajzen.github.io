@@ -4,7 +4,7 @@
   <script>document.documentElement.classList.add('js');</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#C6D037">
+  <meta name="theme-color" content="#E0182D">
   <title>Dhirajzen Bagawath Geetha Kumaravel, Aspiring ASIC Design Verification Engineer</title>
   <meta name="description" content="Dhirajzen Bagawath Geetha Kumaravel, Aspiring ASIC Design Verification Engineer specializing in UVM, SystemVerilog, and AI/LLM tooling for verification. Open to full-time DV/RTL roles.">
   <meta property="og:type" content="website">
@@ -41,79 +41,97 @@
   }
   </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/me.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="assets/scrollcraft.css">
   <link rel="stylesheet" href="home.css">
   <script src="assets/scrollcraft.js" defer></script>
-  <script src="assets/dots.js" defer></script>
   <script src="home.js" defer></script>
   <script data-goatcounter="https://dhirajzen.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
 </head>
-<body data-ground="lime">
+<body>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <symbol id="chip-bug" viewBox="0 0 120 100">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g class="legs legs--a"><path d="M32 34 18 26 8 34"/><path d="M48 72 44 86 34 94"/><path d="M80 34 86 18 98 12"/></g>
+        <g class="legs legs--b"><path d="M48 34 42 18 30 12"/><path d="M32 72 18 80 8 74"/><path d="M80 72 84 86 94 94"/></g>
+        <g class="legs legs--a"><path d="M64 34 64 14"/><path d="M64 72 64 90"/></g>
+        <path d="M94 44 110 32M94 58 112 66"/>
+      </g>
+      <rect x="22" y="30" width="74" height="44" rx="7" fill="var(--bug-body, #e0182d)" stroke="currentColor" stroke-width="5"/>
+      <circle cx="34" cy="62" r="4" fill="currentColor"/>
+      <circle cx="80" cy="44" r="6.500" fill="#fff"/><circle cx="80" cy="60" r="6.500" fill="#fff"/><circle cx="82" cy="44" r="2.800" fill="#0b0d1a"/><circle cx="82" cy="60" r="2.800" fill="#0b0d1a"/>
+    </symbol>
+  </svg>
   <a class="skip-link" href="#main">Skip to main content</a>
-
-  <div class="wordmark" aria-hidden="true"><span>Dhirajzen</span></div>
-  <canvas id="field" class="field" aria-hidden="true" data-sc-verify-state=""></canvas>
 
   <header class="chrome">
     <a class="chrome__name" href="#hero">Dhirajzen</a>
     <a class="chrome__resume" href="resume.pdf?v=2026-12-06">Resume</a>
   </header>
   <nav class="rail" aria-label="Sections">
-    <a href="#hero"><span>Me</span></a>
-    <a href="#hunt"><span>Bug hunt</span></a>
+    <a href="#hero"><span>Cover</span></a>
+    <a href="#hunt"><span>Catch bugs</span></a>
     <a href="#projects"><span>Work</span></a>
     <a href="#skills"><span>Skills</span></a>
     <a href="#videos"><span>Videos</span></a>
-    <a href="#about"><span>About</span></a>
+    <a href="#about"><span>Story</span></a>
     <a href="#contact"><span>Contact</span></a>
+    <svg class="rail__bug" aria-hidden="true"><use href="#chip-bug"/></svg>
   </nav>
 
   <main id="main">
-    <section class="scene hero" id="hero" data-scene="portrait" data-ground="lime" data-sc-act="pin" data-sc-span="2.7">
+    <section class="scene cover red" id="hero" data-scene="cover" data-sc-act="pin" data-sc-span="1.9">
       <div data-sc-stage>
-        <img class="hero__fallback" src="headshot.jpg" alt="Dhirajzen in a lime and black jacket and clear glasses, in front of a lit bridge at night" width="480" height="480">
-        <div class="hero__copy" data-sc-cue="0 0.42 0 0.5" data-quiet>
-          <h1><span class="hero__name">Dhirajzen</span> finds the one that&rsquo;s wrong.</h1>
-          <p class="hero__sub">Aspiring ASIC design verification engineer, NYU &rsquo;26. Open to full-time DV and RTL roles.</p>
+        <canvas class="web" id="cover-web" aria-hidden="true"></canvas>
+        <h1 class="cover__title">
+          <span class="masthead">Dhirajzen</span>
+          <span class="box cover__line">catches bugs before they become silicon.</span>
+        </h1>
+        <img class="cover__me" src="assets/me.webp" alt="Dhirajzen smiling in round sunglasses and a purple NYU graduation gown, holding a graduation cap" width="1126" height="2379" fetchpriority="high">
+        <div class="cover__more">
+          <p>Aspiring ASIC design verification engineer, NYU &rsquo;26. Open to full-time DV and RTL roles.</p>
           <p class="actions"><a class="btn" href="resume.pdf?v=2026-12-06">Resume</a><a class="btn btn--line" href="mailto:db5309@nyu.edu">Email me</a></p>
         </div>
-        <button type="button" class="bug-target" id="stud" aria-label="The wrong dot: the red one on his ear"></button>
-        <p class="hero__caught" id="stud-note" role="status"></p>
       </div>
     </section>
 
-    <section class="scene gap" data-scene="chip" data-ground="night" data-sc-act="pin" data-sc-span="2.4" aria-label="What verification is">
+    <section class="scene swing blue" data-scene="swing" data-sc-act="pin" data-sc-span="3.2" aria-label="Why verification matters">
       <div data-sc-stage>
-        <p class="shout shout--top" data-sc-cue="0 0.52 0.1 0.3" data-quiet>A chip starts out as code.</p>
-        <p class="shout shout--bottom" data-sc-cue="0.44 1 0.3 0.1" data-quiet>Then it is etched in silicon, and there is no undo.</p>
+        <svg class="city city--far" aria-hidden="true"></svg>
+        <svg class="city city--near" aria-hidden="true"></svg>
+        <div class="swing__ride" aria-hidden="true"><svg class="silk"><path/></svg><img src="assets/me-small.webp" alt="" width="420" height="885" loading="lazy"></div>
+        <p class="box shout shout--1" data-sc-cue="0 0.34 0.1 0.2">A chip starts out as code.</p>
+        <p class="box shout shout--2" data-sc-cue="0.33 0.67 0.15 0.2">Then it is etched in silicon, and there is no undo.</p>
+        <p class="box shout shout--3" data-sc-cue="0.66 1 0.15 0">So someone has to catch the bugs first.</p>
       </div>
     </section>
 
-    <section class="scene hunt" id="hunt" data-scene="field" data-ground="night" data-sc-act="pin" data-sc-span="3.4" aria-labelledby="hunt-heading">
+    <section class="scene hunt ink" id="hunt" data-scene="hunt" data-sc-act="pin" data-sc-span="3" aria-labelledby="hunt-heading">
       <div data-sc-stage>
-        <div class="hunt__copy" data-sc-cue="0 1 0 0" data-quiet>
-          <h2 id="hunt-heading">Three spots here are misbehaving. Catch them.</h2>
-          <p id="hunt-status" role="status">Each one is a real bug I found in an AXI4 memory slave.</p>
-          <div id="hunt-card" class="hunt__card" hidden>
+        <canvas class="web" id="hunt-web" aria-hidden="true"></canvas>
+        <div class="hunt__copy" data-sc-cue="0 1 0 0">
+          <h2 id="hunt-heading">Three bugs. Catch them.</h2>
+          <p id="hunt-status" role="status">Click a bug to web it. Each one is real: I found it in an AXI4 memory slave.</p>
+          <div id="hunt-card" class="hunt__card box" hidden>
             <h3></h3>
             <p></p>
           </div>
-          <p class="actions"><button type="button" class="btn btn--line" id="hunt-reveal">Show me one</button></p>
+          <p class="actions"><button type="button" class="btn btn--line" id="hunt-reveal">Catch one for me</button></p>
         </div>
         <div id="hunt-targets">
-          <button type="button" class="bug-target" data-bug="0" aria-label="Suspicious spot one"></button>
-          <button type="button" class="bug-target" data-bug="1" aria-label="Suspicious spot two"></button>
-          <button type="button" class="bug-target" data-bug="2" aria-label="Suspicious spot three"></button>
+          <button type="button" class="bug" data-bug="0" aria-label="Catch bug one"><svg aria-hidden="true"><use href="#chip-bug"/></svg></button>
+          <button type="button" class="bug" data-bug="1" aria-label="Catch bug two"><svg aria-hidden="true"><use href="#chip-bug"/></svg></button>
+          <button type="button" class="bug" data-bug="2" aria-label="Catch bug three"><svg aria-hidden="true"><use href="#chip-bug"/></svg></button>
         </div>
       </div>
     </section>
 
-    <section class="scene work" id="projects" data-scene="coverage" data-ground="night" data-sc-act="pin" data-sc-span="2.2" aria-labelledby="axi-heading">
+    <section class="scene work white" id="projects" data-scene="coverage" data-sc-act="pin" data-sc-span="2.2" aria-labelledby="axi-heading">
       <div data-sc-stage>
-        <div class="work__copy" data-sc-cue="0 1 0 0" data-quiet>
-          <h2 id="axi-heading">Then I kept going until every case was covered.</h2>
+        <div class="work__copy" data-sc-cue="0 1 0 0">
+          <h2 id="axi-heading">Then I left no gap in the web.</h2>
           <p>A UVM testbench for a burst-capable AXI4 slave, strict enough to predict every single beat. It caught three RTL bugs, and each one still has its own failing test to prove it.</p>
           <dl class="facts">
             <div><dt>Functional coverage</dt><dd><span data-sc-count="0 100" data-sc-count-at="0 0.8">100</span>%</dd></div>
@@ -122,12 +140,13 @@
           </dl>
           <p class="actions"><a class="btn" href="projects/axi4-uvm.html">Read the bug hunt</a><a class="link" href="https://github.com/Dhirajzen/AXI4-UVM-Verification">AXI4 code on GitHub</a></p>
         </div>
+        <svg class="art" id="coverage" viewBox="-310 -310 620 620" aria-hidden="true"></svg>
       </div>
     </section>
 
-    <section class="scene work work--fifo" id="fifo" data-scene="ring" data-ground="bone" data-sc-act="pin" data-sc-span="2.4" aria-labelledby="fifo-heading">
+    <section class="scene work work--flip blue" id="fifo" data-scene="ring" data-sc-act="pin" data-sc-span="2" aria-labelledby="fifo-heading">
       <div data-sc-stage>
-        <div class="work__copy" data-sc-cue="0 1 0 0" data-quiet>
+        <div class="work__copy" data-sc-cue="0 1 0 0">
           <h2 id="fifo-heading">Two clocks that never agree.</h2>
           <p>My async FIFO passes data between them without losing any, checked by 14 assertions and 8 cover properties across five clock ratios. This one is a working 16-slot model. Change the clocks and try to break it.</p>
           <div class="ratios" role="group" aria-label="Clock ratio">
@@ -139,53 +158,59 @@
           </div>
           <p class="actions"><a class="btn" href="projects/async-fifo.html">Read the story</a><a class="link" href="https://www.youtube.com/watch?v=NLQoDZw3vug">Watch the explainer</a><a class="link" href="https://github.com/Dhirajzen/Asynchronous-FIFO">FIFO code on GitHub</a></p>
         </div>
-        <dl class="fifo-state" id="fifo-state" aria-label="Live FIFO state">
-          <div><dt>Items</dt><dd data-f="count">0</dd></div>
-          <div><dt>Write pointer</dt><dd data-f="w">00000</dd></div>
-          <div><dt>Read pointer</dt><dd data-f="r">00000</dd></div>
-          <div><dt>Flag</dt><dd data-f="flag">EMPTY</dd></div>
-        </dl>
+        <div class="art fifo">
+          <svg id="ring" viewBox="-310 -310 620 620" aria-hidden="true"></svg>
+          <dl class="fifo-state" aria-label="Live FIFO state">
+            <div class="fifo-state__big"><dt>Items</dt><dd data-f="count">0</dd></div>
+            <div><dt>Write</dt><dd data-f="w">00000</dd></div>
+            <div><dt>Read</dt><dd data-f="r">00000</dd></div>
+            <div><dt>Flag</dt><dd data-f="flag">EMPTY</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
 
-    <section class="scene work work--right" id="assistant" data-scene="sheets" data-ground="night" data-sc-act="pin" data-sc-span="2.2" aria-labelledby="ai-heading">
+    <section class="scene work red" id="assistant" data-scene="spec" data-sc-act="pin" data-sc-span="2.2" aria-labelledby="ai-heading">
       <div data-sc-stage>
-        <div class="work__copy" data-sc-cue="0 1 0 0" data-quiet>
+        <div class="work__copy" data-sc-cue="0 1 0 0">
           <h2 id="ai-heading">I taught an AI to read the spec and cite the page.</h2>
           <p>Upload any protocol PDF and ask it a verification question: the answer comes back with page citations. A second agent reads coverage reports and suggests UVM stimulus for every case still uncovered.</p>
           <p class="stack">LangChain, LangGraph, RAG, ChromaDB, Claude, Streamlit</p>
           <p class="actions"><a class="btn" href="https://github.com/Dhirajzen/dv-rag-assistant">See the assistant</a></p>
         </div>
-      </div>
-    </section>
-
-    <section class="scene work work--memory" id="spi" data-scene="memory" data-ground="night" data-sc-act="pin" data-sc-span="2" aria-labelledby="spi-heading">
-      <div data-sc-stage>
-        <div class="work__copy" data-sc-cue="0 1 0 0" data-quiet>
-          <h2 id="spi-heading">32 bytes, and I check every one.</h2>
-          <p>My SPI testbench compares every read against a 32 by 8 reference memory, through resets and all the awkward timing. This is one that size. Big dots are ones, small dots are zeros, and it does say something.</p>
-          <p class="actions"><button type="button" class="btn" id="decode" aria-describedby="decoded">Read the memory</button><a class="link" href="https://github.com/Dhirajzen/Design-Verification-Projects/tree/main/SPI_UVM_Verification">SPI code on GitHub</a></p>
-          <p class="decoded" id="decoded" role="status"></p>
+        <div class="art talk" role="img" aria-label="Someone asks if a write burst can stop early. The assistant answers no, and draws a line to the exact sentence in the spec.">
+          <p class="balloon balloon--ask">Can a write burst stop early?</p>
+          <div class="sheet"><i></i><i></i><i></i><i></i><i></i><i></i><i class="cited"></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="balloon balloon--answer">No. Every transfer in the burst has to happen. It says so right here.</p>
+          <svg class="silk" aria-hidden="true"><path/></svg>
         </div>
       </div>
     </section>
 
-    <section class="scene skills" id="skills" data-scene="wave" data-ground="lime" aria-labelledby="skills-heading">
-      <div class="skills__inner">
-        <h2 id="skills-heading" data-quiet>What I bring to the lab</h2>
-        <dl class="kit">
-          <div data-quiet><dt>Build the testbench</dt><dd>UVM, SystemVerilog, Verilog, constrained-random stimulus, scoreboards, reference models, functional and code coverage, coverage closure</dd></div>
-          <div data-quiet><dt>Prove it</dt><dd>SystemVerilog Assertions, clock domain crossing, static timing analysis, AXI4, AXI4-Lite, APB, SPI, I2C</dd></div>
-          <div data-quiet><dt>Automate the dull parts</dt><dd>Python, Tcl, Make, Linux, Git, LangChain, LangGraph, RAG, ChromaDB, Anthropic API</dd></div>
-          <div data-quiet><dt>Run the tools</dt><dd>Cadence Xcelium, SimVision, IMC, Genus, Innovus, Virtuoso, Synopsys VCS, Design Compiler, OpenLane, Xilinx Vivado</dd></div>
-        </dl>
+    <section class="scene work work--memory ink" id="spi" data-scene="memory" data-sc-act="pin" data-sc-span="1.8" aria-labelledby="spi-heading">
+      <div data-sc-stage>
+        <div class="work__copy" data-sc-cue="0 1 0 0">
+          <h2 id="spi-heading">32 bytes, and I check every one.</h2>
+          <p>My SPI testbench compares every read against a 32 by 8 reference memory, through resets and all the awkward timing. This is one that size. White is a one, dark is a zero, and it does say something.</p>
+          <p class="actions"><button type="button" class="btn" id="decode">Read the memory</button><a class="link" href="https://github.com/Dhirajzen/Design-Verification-Projects/tree/main/SPI_UVM_Verification">SPI code on GitHub</a></p>
+        </div>
+        <div class="bytes" id="bytes" aria-hidden="true"></div>
+        <p class="hero__name" id="decoded" role="status"></p>
       </div>
     </section>
 
-    <section class="scene videos" id="videos" data-scene="play" data-ground="bone" aria-labelledby="videos-heading">
-      <div class="videos__open">
-        <h2 id="videos-heading" data-quiet>When I&rsquo;m not breaking chips, I explain them on YouTube.</h2>
-      </div>
+    <section class="scene skills white" id="skills" data-scene="skills" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">What I bring to the lab</h2>
+      <dl class="kit">
+          <div class="hang"><div class="box"><dt>Build the testbench</dt><dd>UVM, SystemVerilog, Verilog, constrained-random stimulus, scoreboards, reference models, functional and code coverage, coverage closure</dd></div></div>
+          <div class="hang"><div class="box"><dt>Prove it</dt><dd>SystemVerilog Assertions, clock domain crossing, static timing analysis, AXI4, AXI4-Lite, APB, SPI, I2C</dd></div></div>
+          <div class="hang"><div class="box"><dt>Automate the dull parts</dt><dd>Python, Tcl, Make, Linux, Git, LangChain, LangGraph, RAG, ChromaDB, Anthropic API</dd></div></div>
+          <div class="hang"><div class="box"><dt>Run the tools</dt><dd>Cadence Xcelium, SimVision, IMC, Genus, Innovus, Virtuoso, Synopsys VCS, Design Compiler, OpenLane, Xilinx Vivado</dd></div></div>
+      </dl>
+    </section>
+
+    <section class="scene videos ink" id="videos" data-scene="videos" aria-labelledby="videos-heading">
+      <h2 id="videos-heading">When I&rsquo;m not breaking chips, I explain them on YouTube.</h2>
       <div class="videos__list">
         <article class="video video--first">
           <a class="video-thumb" href="https://www.youtube.com/watch?v=3E9-NzENh7w" data-video-id="3E9-NzENh7w" data-video-title="Why Do Ryzen 7000 CPUs Run This Hot on Purpose" aria-label="Play video: Why Do Ryzen 7000 CPUs Run This Hot on Purpose">
@@ -231,36 +256,48 @@
       </div>
     </section>
 
-    <section class="scene journey" id="about" data-scene="globe" data-ground="night" aria-labelledby="about-heading">
-      <ol class="journey__steps" id="experience">
-        <li><div data-quiet>
-          <h2 id="about-heading">It started in Chennai.</h2>
-          <p class="when">2020 to 2024</p>
-          <p>Bachelor&rsquo;s in Electronics and Communication Engineering at the College of Engineering Guindy, Anna University. CGPA 8.51/10. Digital system design, VLSI, operating systems, machine learning.</p>
-        </div></li>
-        <li><div data-quiet>
-          <h3>Then 13,500 km to New York.</h3>
-          <p class="when">2024 to 2026</p>
-          <p>Master&rsquo;s in Computer Engineering at NYU Tandon, CGPA 3.87/4.0. Generative AI based chip design, system-on-chip design, computing architecture, VLSI and analog.</p>
-        </div></li>
-        <li><div data-quiet>
-          <h3>I became the person students bring their broken RTL to.</h3>
-          <p class="when">June 2025 to May 2026</p>
-          <p>As course assistant for VLSI System and Architecture Design at NYU, I wrote the lab manuals, debugged designs during lab hours, and built a Python pipeline that compiles, simulates and grades submissions in Synopsys VCS.</p>
-        </div></li>
-        <li><div data-quiet>
-          <h3>Now I&rsquo;m in Reading, Pennsylvania, looking for a chip team to join.</h3>
-          <p class="when">Open to full-time DV and RTL roles</p>
-        </div></li>
+    <section class="scene journey white" id="about" data-scene="journey" aria-labelledby="about-heading">
+      <ol class="panels" id="experience">
+        <li class="panel panel--a blue">
+          <svg class="panel__sea" viewBox="0 0 500 300" aria-hidden="true"><circle cx="330" cy="170" r="96" fill="#e0182d" stroke="#0b0d1a" stroke-width="5"/><path d="M-84 180q32-26 64 0t64 0 t64 0 t64 0 t64 0 t64 0 t64 0 t64 0 t64 0 t64 0 V340H-84z" fill="#123fc4" stroke="#fff" stroke-width="5"/><path d="M-84 216q32-26 64 0t64 0 t64 0 t64 0 t64 0 t64 0 t64 0 t64 0 t64 0 t64 0 M-84 252q32-26 64 0t64 0 t64 0 t64 0 t64 0 t64 0 t64 0 t64 0 t64 0 t64 0 " fill="none" stroke="#fff" stroke-width="5"/></svg>
+          <div>
+            <h2 id="about-heading">It started in Chennai.</h2>
+            <p class="when">2020 to 2024</p>
+            <p>Bachelor&rsquo;s in Electronics and Communication Engineering at the College of Engineering Guindy, Anna University. CGPA 8.51/10. Digital system design, VLSI, operating systems, machine learning.</p>
+          </div>
+        </li>
+        <li class="panel panel--b">
+          <img src="assets/graduation-skyline.jpg" alt="Dhirajzen in graduation gown in front of the Empire State Building, behind a window that reads Congratulations Class of 2026" width="1100" height="1481" loading="lazy" decoding="async">
+          <div class="box">
+            <h3>Then 13,500 km to New York.</h3>
+            <p class="when">2024 to 2026</p>
+            <p>Master&rsquo;s in Computer Engineering at NYU Tandon, CGPA 3.87/4.0. Generative AI based chip design, system-on-chip design, computing architecture, VLSI and analog.</p>
+          </div>
+        </li>
+        <li class="panel panel--c red">
+          <svg class="panel__bug" aria-hidden="true"><use href="#chip-bug"/></svg>
+          <div>
+            <h3>I became the person students bring their broken RTL to.</h3>
+            <p class="when">June 2025 to May 2026</p>
+            <p>As course assistant for VLSI System and Architecture Design at NYU, I wrote the lab manuals, debugged designs during lab hours, and built a Python pipeline that compiles, simulates and grades submissions in Synopsys VCS.</p>
+          </div>
+        </li>
+        <li class="panel panel--d">
+          <img src="headshot.jpg" alt="Dhirajzen in clear glasses and a hooded jacket at night, with a lit suspension bridge behind" width="480" height="480" loading="lazy" decoding="async">
+          <div class="box">
+            <h3>Now I&rsquo;m in Reading, Pennsylvania, looking for a chip team to join.</h3>
+            <p class="when">Open to full-time DV and RTL roles</p>
+          </div>
+        </li>
       </ol>
     </section>
 
-    <section class="scene close" id="contact" data-scene="grad" data-ground="lime" data-sc-act="pin" data-sc-span="1.35" aria-labelledby="contact-heading">
+    <section class="scene close blue" id="contact" data-scene="close" data-sc-act="pin" data-sc-span="1.5" aria-labelledby="contact-heading">
       <div data-sc-stage>
-        <img class="hero__fallback" src="graduation.jpg" alt="Dhirajzen smiling in a purple NYU graduation gown above the Manhattan skyline" width="700" height="875" loading="lazy">
+        <div class="dangle"><img src="assets/me-night.webp" alt="Dhirajzen leaning in upside down from the top of the page" width="425" height="374" loading="lazy"></div>
         <div class="close__copy" data-sc-cue="0 1 0 0">
-          <h2 id="contact-heading">Give me something to break.</h2>
-          <p>I&rsquo;m always happy to talk chips, verification, or where AI fits in. Write any time.</p>
+          <h2 id="contact-heading">Drop me a line.</h2>
+          <p>I&rsquo;m always happy to talk chips, verification, or where AI fits in. Got something that needs breaking? Even better.</p>
           <p class="actions"><a class="btn" href="mailto:db5309@nyu.edu">Email me</a><button type="button" class="btn btn--line copy-email" data-email="db5309@nyu.edu" hidden>Copy address</button></p>
           <ul class="elsewhere">
             <li><a href="https://www.linkedin.com/in/dhirajzen30/">LinkedIn</a></li>
