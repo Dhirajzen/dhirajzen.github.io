@@ -4,21 +4,23 @@
   <script>document.documentElement.classList.add('js');</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AXI4 bug hunt: how a strict scoreboard caught 3 RTL bugs — Dhirajzen</title>
+  <meta name="theme-color" content="#C6D037">
+  <title>AXI4 bug hunt: how a strict scoreboard caught 3 RTL bugs, Dhirajzen</title>
   <meta name="description" content="Case study: verifying a burst-capable AXI4 slave in SystemVerilog and UVM, with 14 assertions, 100% functional coverage, and three real RTL bugs found and reproduced.">
   <link rel="canonical" href="https://dhirajzen.github.io/projects/axi4-uvm.html">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://dhirajzen.github.io/projects/axi4-uvm.html">
-  <meta property="og:title" content="AXI4 bug hunt: how a strict scoreboard caught 3 RTL bugs — Dhirajzen">
+  <meta property="og:title" content="AXI4 bug hunt: how a strict scoreboard caught 3 RTL bugs, Dhirajzen">
   <meta property="og:description" content="Case study: verifying a burst-capable AXI4 slave in SystemVerilog and UVM, with 14 assertions, 100% functional coverage, and three real RTL bugs found and reproduced.">
   <meta property="og:image" content="https://dhirajzen.github.io/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AXI4 bug hunt: how a strict scoreboard caught 3 RTL bugs — Dhirajzen">
+  <meta name="twitter:title" content="AXI4 bug hunt: how a strict scoreboard caught 3 RTL bugs, Dhirajzen">
   <meta name="twitter:description" content="Case study: verifying a burst-capable AXI4 slave in SystemVerilog and UVM, with 14 assertions, 100% functional coverage, and three real RTL bugs found and reproduced.">
   <meta name="twitter:image" content="https://dhirajzen.github.io/og-image.png">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
   <script src="../script.js" defer></script>
   <script data-goatcounter="https://dhirajzen.goatcounter.com/count"
@@ -27,30 +29,9 @@
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <svg class="site-bg-wave" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#circuit-pattern)" /></svg>
-  <svg class="site-bg-wave-active" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#circuit-pattern-active)" /></svg>
 
   <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
     <defs>
-      <pattern id="circuit-pattern" width="120" height="120" patternUnits="userSpaceOnUse">
-        <path class="circuit-trace" d="M0,26 H38 V64 H90 V120 M64,0 V46 H120 M0,96 H20 V70" />
-        <circle class="circuit-via" cx="38" cy="26" r="2.5" />
-        <circle class="circuit-via" cx="38" cy="64" r="2.5" />
-        <circle class="circuit-via" cx="90" cy="64" r="2.5" />
-        <circle class="circuit-via" cx="64" cy="46" r="2.5" />
-        <circle class="circuit-via" cx="20" cy="96" r="2.5" />
-      </pattern>
-      <pattern id="circuit-pattern-active" width="120" height="120" patternUnits="userSpaceOnUse">
-        <path class="circuit-trace-active" d="M0,26 H38 V64 H90 V120 M64,0 V46 H120 M0,96 H20 V70" />
-        <circle class="circuit-via-active" cx="38" cy="26" r="3" />
-        <circle class="circuit-via-active" cx="38" cy="64" r="3" />
-        <circle class="circuit-via-active" cx="90" cy="64" r="3" />
-        <circle class="circuit-via-active" cx="64" cy="46" r="3" />
-        <circle class="circuit-via-active" cx="20" cy="96" r="3" />
-      </pattern>
-      <pattern id="waveform-pattern" width="400" height="300" patternUnits="userSpaceOnUse">
-        <path class="waveform-pattern-path" d="M-50,200 L50,200 L50,100 L150,100 L150,200 L220,200 L220,100 L260,100 L260,200 L360,200 L360,100 L400,100" />
-      </pattern>
       <!-- Icon sprite: referenced with <use href="#icon-…"> wherever a link needs one. -->
       <symbol id="icon-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
       <symbol id="icon-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
@@ -60,12 +41,7 @@
   </svg>
 
   <nav class="site-nav" aria-label="Section navigation">
-    <a href="../" class="site-nav__brand" aria-label="Dhirajzen — home">
-      <svg class="site-nav__brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-        <rect width="64" height="64" rx="14" fill="var(--text-dark)"/>
-        <text x="32" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="var(--accent)" text-anchor="middle">DZ</text>
-      </svg>
-    </a>
+    <a href="../" class="site-nav__brand">Dhirajzen</a>
     <button type="button" class="site-nav__toggle" aria-expanded="false" aria-controls="site-nav-links" aria-label="Open menu">
       <span class="site-nav__toggle-bar"></span>
       <span class="site-nav__toggle-bar"></span>
@@ -267,8 +243,8 @@ UVM_ERROR axi_scoreboard.sv(126) [AXI_SCB] RDATA mismatch beat1 addr=0x44 exp=0x
   </main>
 
   <footer id="contact" aria-labelledby="contact-heading">
-    <h2 id="contact-heading" data-reveal>Let’s talk</h2>
-    <p data-reveal>I'm always happy to talk chips, verification, or where AI fits into the workflow — reach out any time.</p>
+    <h2 id="contact-heading" data-reveal>Give me something to break.</h2>
+    <p data-reveal>I'm always happy to talk chips, verification, or where AI fits in. Write any time.</p>
     <div class="contact-actions" data-reveal>
       <a href="mailto:db5309@nyu.edu" class="btn btn--primary">Email me</a>
       <button type="button" class="btn copy-email" data-email="db5309@nyu.edu" hidden>Copy email</button>
